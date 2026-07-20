@@ -16,7 +16,8 @@ function SinglePlayer({ onHome }) {
 
   // Fetch quote
   useEffect(() => {
-    axios.get('http://localhost:5000/api/quote')
+    const SERVER_URL = import.meta.env.VITE_SERVER_URL || 'https://ratracer-intial-v1.onrender.com';
+    axios.get(`${SERVER_URL}/api/quote`)
       .then((res) => {
         setQuote(res.data.quote || 'The quick brown fox jumps over the lazy dog.');
         setLoading(false);
